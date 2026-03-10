@@ -1,0 +1,22 @@
+# Serena project configuration for DirectComms
+# Excludes Godot-managed files (handled by GoPeak MCP)
+
+project:
+  root: ".."
+  name: "DirectComms"
+
+exclude_patterns:
+  - "**/*.gd"
+  - "**/*.tscn"
+  - "**/*.tres"
+  - "**/*.import"
+  - "**/*.remap"
+  - ".godot/**"
+  - "game/.godot/**"
+  - "game/addons/**"
+  - ".mcp/**"
+
+language_server:
+  # C# via OmniSharp (auto-detected if dotnet SDK is on PATH)
+  csharp:
+    enabled: true

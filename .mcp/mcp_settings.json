@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "_comment": "DirectComms MCP Configuration — .NET 10 + Godot 4.6",
+
+  "mcpServers": {
+
+    "serena": {
+      "_comment": "C#/.NET code intelligence via LSP (Symbol-level editing, navigation, refactoring)",
+      "command": "uvx",
+      "args": [
+        "--from", "git+https://github.com/oraios/serena",
+        "serena", "start-mcp-server",
+        "--project-root", ".",
+        "--config", ".mcp/serena-config.yaml"
+      ],
+      "env": {
+        "SERENA_LOG_LEVEL": "warn"
+      }
+    },
+
+    "gopeak-godot": {
+      "_comment": "Godot 4.6 engine control — runtime inspection, GDScript LSP, DAP debugger, scene management",
+      "command": "npx",
+      "args": ["-y", "gopeak"],
+      "env": {
+        "GODOT_PATH": "C:/Godot/Godot_v4.6-stable_mono_win64/Godot_v4.6-stable_mono_win64.exe",
+        "GOPEAK_TOOL_PROFILE": "compact",
+        "GODOT_BRIDGE_PORT": "6505",
+        "GODOT_PROJECT_PATH": "./game"
+      }
+    },
+
+    "godot-docs": {
+      "_comment": "Godot 4.x documentation access (classes, tutorials, C# scripting guides)",
+      "command": "docker",
+      "args": [
+        "run", "--rm", "-i",
+        "godot-mcp-docs:local"
+      ]
+    }
+  }
+}
